@@ -1,15 +1,32 @@
-import { Geist, Geist_Mono, Inter } from "next/font/google"
+import type { Metadata } from "next"
+import { Bodoni_Moda, Fragment_Mono, Raleway } from "next/font/google"
 
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
-const inter = Inter({subsets:['latin'],variable:'--font-sans'})
-
-const fontMono = Geist_Mono({
+const display = Bodoni_Moda({
   subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+})
+
+const sans = Raleway({
+  subsets: ["latin"],
+  variable: "--font-sans",
+})
+
+const mono = Fragment_Mono({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
   variable: "--font-mono",
 })
+
+export const metadata: Metadata = {
+  title: "Sesame Gee — Gospel Artist",
+  description:
+    "Official site of Sesame Gee. New album TESTIMONY out now. Music, tour dates, and the story behind the sound.",
+}
 
 export default function RootLayout({
   children,
@@ -19,12 +36,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", inter.variable)}
+      className={cn(
+        "font-sans antialiased",
+        display.variable,
+        sans.variable,
+        mono.variable
+      )}
     >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
+      <body className="grain">{children}</body>
     </html>
   )
 }
