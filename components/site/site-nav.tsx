@@ -27,8 +27,10 @@ export function SiteNav() {
   return (
     <header
       className={cn(
-        "edge-x fixed inset-x-0 top-0 z-50 flex items-center justify-between py-5 transition-all duration-500",
-        scrolled && !open && "bg-background/60 py-3.5 backdrop-blur-2xl"
+        "edge-x fixed inset-x-0 top-0 z-50 flex items-center justify-between pt-[calc(1.25rem+env(safe-area-inset-top))] pb-5 transition-all duration-500",
+        scrolled &&
+          !open &&
+          "bg-background/60 pt-[calc(0.875rem+env(safe-area-inset-top))] pb-3.5 backdrop-blur-2xl"
       )}
     >
       <a
@@ -80,7 +82,7 @@ export function SiteNav() {
               onClick={() => setOpen(false)}
               style={{ transitionDelay: open ? `${i * 60 + 100}ms` : "0ms" }}
               className={cn(
-                "font-display text-headline text-foreground transition-all duration-500 ease-out-quart hover:text-gold",
+                "font-display text-[clamp(3.25rem,15vw,5.5rem)] leading-[0.95] text-foreground transition-all duration-500 ease-out-quart hover:text-gold",
                 open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
               )}
             >
